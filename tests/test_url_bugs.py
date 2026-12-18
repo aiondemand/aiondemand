@@ -5,8 +5,6 @@ Covers:
   - Issue #169: url_to_get_content should handle distribution_idx=0 correctly
 """
 
-import pytest
-
 from aiod.calls.urls import url_to_get_content, url_to_search
 
 
@@ -81,3 +79,16 @@ class TestUrlToGetContentDistributionIdx:
         """Verify the overall content URL structure is correct."""
         url = url_to_get_content("datasets", "data_123", distribution_idx=0)
         assert "datasets/data_123/content/0" in url
+
+
+def test_boolean_params_stay_lowercase():
+    """Booleans are still sent lowercase, while the query keeps its casing."""
+    url = url_to_search("datasets", "Robotics", get_all=True)
+    assert "get_all=true" in url
+    assert "search_query=Robotics" in url
+
+
+def test_default_distribution_idx_is_omitted():
+    """Without distribution_idx, the URL ends at '/content' (first distribution)."""
+    url = url_to_get_content("datasets", "abc123", distribution_idx=None)
+    assert url.endswith("/content")

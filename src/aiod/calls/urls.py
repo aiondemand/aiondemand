@@ -29,7 +29,7 @@ def url_to_search(
     version: str | None = None,
 ) -> str:
     query_params = {
-        key: value
+        key: str(value).lower() if isinstance(value, bool) else value
         for key, value in locals().items()
         if value is not None and value != "" and key not in ["version", "asset_type"]
     }
@@ -53,7 +53,7 @@ def url_to_resource_counts(
 def url_to_get_content(
     asset_type: str,
     identifier: str,
-    distribution_idx: int,
+    distribution_idx: int | None,
     version: str | None = None,
 ) -> str:
     base_url = server_url(version)
