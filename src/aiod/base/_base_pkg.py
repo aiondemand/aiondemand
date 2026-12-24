@@ -28,13 +28,11 @@ class _BasePkg(BaseObject):
         try:
             _check_estimator_deps(obj=self)
         except ModuleNotFoundError as e:
-            # prettier message, so the reference is to the pkg_id
-            # currently, we cannot simply pass the object name to skbase
-            # in the error message, so this is a hack
-            # todo: fix this in scikit-base
-            msg = str(e)
-            if len(msg) > 11:
-                msg = msg[11:]
+            # Make the reference point to the package object, not its wrapper class.
+            pkg_id = getattr(self, "id", None) or self.get_tag("pkg_id")
+            if pkg_id in (None, "__multiple"):
+                pkg_id = type(self).__name__
+            msg = str(e).replace(type(self).__name__, str(pkg_id), 1)
             raise ModuleNotFoundError(msg) from e
 
         return self._materialize()
