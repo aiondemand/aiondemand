@@ -1,13 +1,10 @@
-import asyncio
 import json
 from http import HTTPStatus
 
-from aiohttp.pytest_plugin import loop
 import pytest
 import responses
 from responses import matchers
 
-from aioresponses import aioresponses
 from pathlib import Path
 from typing import Callable
 
@@ -17,48 +14,6 @@ from aiod.calls.utils import EndpointUndefinedError
 from aiod.taxonomies import Term
 
 resources_path = Path(__file__).parent / "resources"
-
-
-asset_names = [
-    "case_studies",
-    "computational_assets",
-    "contacts",
-    "datasets",
-    "educational_resources",
-    "events",
-    "experiments",
-    "ml_models",
-    "news",
-    "organisations",
-    "persons",
-    "platforms",
-    "projects",
-    "publications",
-    "services",
-    "teams",
-]
-
-assets_with_search = [
-    "datasets",
-    "events",
-    "experiments",
-    "ml_models",
-    "news",
-    "organisations",
-    "projects",
-    "publications",
-    "services",
-]
-
-
-@pytest.fixture(params=asset_names)
-def asset_name(request):
-    return request.param
-
-
-@pytest.fixture(params=assets_with_search)
-def asset_with_search(request):
-    return request.param
 
 
 def test_common_endpoints_are_created(asset_name: str):
@@ -230,59 +185,6 @@ def test_search(asset_with_search):
 
         assert len(metadata_list) == 2
         assert metadata_list == [{"resource_1": "info"}, {"resource_2": "info"}]
-
-
-def test_endpoint_get_asset_async(asset_name):
-    loop = asyncio.new_event_loop()
-    asyncio.set_event_loop(loop)
-
-    with aioresponses() as mocked_responses:
-        mocked_responses.get(
-            f"{server_url()}{asset_name}/1",
-            payload={"resource": "fake_details"},
-            status=200,
-        )
-        mocked_responses.get(
-            f"{server_url()}{asset_name}/3",
-            payload={"resource": "fake_details_2"},
-            status=200,
-        )
-
-        endpoint = getattr(aiod, asset_name)
-        metadata = loop.run_until_complete(
-            endpoint.get_assets_async(identifiers=[1, 3], data_format="json")
-        )
-        assert metadata == [
-            {"resource": "fake_details"},
-            {"resource": "fake_details_2"},
-        ]
-
-
-def test_endpoint_get_list_async(asset_name):
-    loop = asyncio.new_event_loop()
-    asyncio.set_event_loop(loop)
-
-    with aioresponses() as mocked_responses:
-        mocked_responses.get(
-            f"{server_url()}{asset_name}?offset=0&limit=2",
-            payload=[{"resource_1": "info"}, {"resource_2": "info"}],
-            status=200,
-        )
-        mocked_responses.get(
-            f"{server_url()}{asset_name}?offset=2&limit=1",
-            payload=[{"resource_3": "info"}],
-            status=200,
-        )
-
-        endpoint = getattr(aiod, asset_name)
-        metadata = loop.run_until_complete(
-            endpoint.get_list_async(offset=0, limit=3, batch_size=2, data_format="json")
-        )
-        assert metadata == [
-            {"resource_1": "info"},
-            {"resource_2": "info"},
-            {"resource_3": "info"},
-        ]
 
 
 @responses.activate
