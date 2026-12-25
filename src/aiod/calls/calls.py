@@ -377,7 +377,7 @@ def get_content(
     *,
     identifier: str,
     asset_type: str,
-    distribution_idx: int = 0,
+    distribution_idx: int | None = None,
     version: str | None = None,
 ) -> bytes:
     """Retrieve the data content of a specific ASSET_TYPE.
@@ -389,7 +389,8 @@ def get_content(
     identifier
         The identifier of the ASSET_TYPE asset.
     distribution_idx
-        The index of a specific distribution from the distribution list (default is 0).
+        The index of a specific distribution from the distribution list
+        (default is None, which requests the first distribution, index 0).
     version
         The version of the endpoint (default is None).
 
