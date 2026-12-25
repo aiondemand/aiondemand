@@ -1,6 +1,10 @@
 # Changelog
 
 <!--next-version-placeholder-->
+## Unreleased
+
+- restore compatibility with `aiohttp` 3.14+ for the async test suite
+
 ## v0.4.0 (2026-12-24)
 
 - enable python 3.15, remove 3.10 support after end-of-life

@@ -39,7 +39,7 @@ classifiers = [
 
 requires-python = ">=3.11,<3.16"
 dependencies = [
-    "aiohttp<3.14",
+    "aiohttp<3.15",
     "pandas",
     "python-keycloak",
     "requests",
