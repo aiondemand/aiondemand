@@ -1,6 +1,9 @@
 # Changelog
 
 <!--next-version-placeholder-->
+## v0.4.1 (2026-12-25)
+
+- compabitiliby with newer `aiohttp` versions
 
 ## v0.4.0 (2026-12-24)
 
