@@ -1,45 +1,12 @@
-import inspect
 import json
 import re
 from http import HTTPStatus
 
 import pytest
 import responses
-from aiohttp import ClientResponse
 
-import aiod.authentication.authentication as authentication
 from aiod import config
-
-
-class _CompletedStreamWriter:
-    """Minimal stand-in for aiohttp's stream writer in mocked responses."""
-
-    output_size = 0
-
-
-def _install_aiohttp_314_client_response_compat():
-    """Allow aioresponses to construct ClientResponse on aiohttp 3.14+.
-
-    aiohttp 3.14 made ``stream_writer`` a required keyword-only argument of
-    ``ClientResponse.__init__``. ``aioresponses`` 0.7.9 still constructs
-    responses without it, which breaks the async API tests. See GitHub
-    issue #283.
-    """
-    parameters = inspect.signature(ClientResponse.__init__).parameters
-    stream_writer = parameters.get("stream_writer")
-    if stream_writer is None or stream_writer.default is not inspect.Parameter.empty:
-        return
-
-    original_init = ClientResponse.__init__
-
-    def _compatible_init(self, *args, **kwargs):
-        kwargs.setdefault("stream_writer", _CompletedStreamWriter())
-        return original_init(self, *args, **kwargs)
-
-    ClientResponse.__init__ = _compatible_init
-
-
-_install_aiohttp_314_client_response_compat()
+import aiod.authentication.authentication as authentication
 
 asset_names = [
     "case_studies",

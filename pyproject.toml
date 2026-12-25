@@ -51,7 +51,6 @@ dependencies = [
 dev = [
     "pre-commit",
     "responses",
-    "aioresponses",
     "pytest",
     "pytest-asyncio",
     "ruff",
