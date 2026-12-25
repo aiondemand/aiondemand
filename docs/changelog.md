@@ -1,9 +1,6 @@
 # Changelog
 
 <!--next-version-placeholder-->
-## Unreleased
-
-- restore compatibility with `aiohttp` 3.14+ by replacing `aioresponses` with a local mock server in the async tests
 
 ## v0.4.0 (2026-12-24)
 
