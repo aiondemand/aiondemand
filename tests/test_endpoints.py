@@ -288,3 +288,17 @@ def test_taxonomy_not_found():
     with pytest.raises(EndpointUndefinedError):
         # Accessing through __wrapped__ to ensure the cache isn't hit.
         aiod.taxonomies.industrial_sectors.__wrapped__()
+
+
+@responses.activate
+def test_delete_asset_not_found_without_detail(asset_name, valid_refresh_token):
+    identifier = "data_123412341234123412341234"
+    responses.delete(
+        f"http://not.set/not_set/{asset_name}/{identifier}",
+        match=[matchers.header_matcher({"Authorization": "Bearer valid_access"})],
+        json={"error": "Not Found"},  # no "detail" key (issue #197)
+        status=HTTPStatus.NOT_FOUND,
+    )
+    module = getattr(aiod, asset_name)
+    res = module.delete(identifier=identifier)
+    assert res.status_code == HTTPStatus.NOT_FOUND
