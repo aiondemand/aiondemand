@@ -1,5 +1,6 @@
 """Base Packager class."""
 
+import importlib
 import inspect
 import sys
 import textwrap
@@ -65,8 +66,8 @@ class _BasePkg(BaseObject):
             return cls_str
 
         cls_str = cls_str.encode("utf-8")
-        exec(f"import {compress_method}")
-        return eval(f"{compress_method}.compress(cls_str)")
+        compressor = importlib.import_module(compress_method)
+        return compressor.compress(cls_str)
 
 
 def _has_source(obj) -> bool:
