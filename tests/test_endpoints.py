@@ -1,10 +1,10 @@
 import json
 from http import HTTPStatus
+
 import pytest
 import responses
 from responses import matchers
 
-from aioresponses import aioresponses
 from pathlib import Path
 from typing import Callable
 
@@ -14,48 +14,6 @@ from aiod.calls.utils import EndpointUndefinedError
 from aiod.taxonomies import Term
 
 resources_path = Path(__file__).parent / "resources"
-
-
-asset_names = [
-    "case_studies",
-    "computational_assets",
-    "contacts",
-    "datasets",
-    "educational_resources",
-    "events",
-    "experiments",
-    "ml_models",
-    "news",
-    "organisations",
-    "persons",
-    "platforms",
-    "projects",
-    "publications",
-    "services",
-    "teams",
-]
-
-assets_with_search = [
-    "datasets",
-    "events",
-    "experiments",
-    "ml_models",
-    "news",
-    "organisations",
-    "projects",
-    "publications",
-    "services",
-]
-
-
-@pytest.fixture(params=asset_names)
-def asset_name(request):
-    return request.param
-
-
-@pytest.fixture(params=assets_with_search)
-def asset_with_search(request):
-    return request.param
 
 
 def test_common_endpoints_are_created(asset_name: str):

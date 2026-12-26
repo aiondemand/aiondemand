@@ -1,6 +1,6 @@
 [project]
 name = "aiondemand"
-version = "0.3.1"
+version = "0.4.1"
 description = "Obtain and share AI resources with ease"
 authors = [
   { name = "aiod developers", email = "info@gcos.ai" },
@@ -30,14 +30,14 @@ classifiers = [
     "Operating System :: POSIX",
     "Operating System :: Unix",
     "Operating System :: MacOS",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 
-requires-python = ">=3.10,<3.15"
+requires-python = ">=3.11,<3.16"
 dependencies = [
     "aiohttp",
     "pandas",
@@ -51,7 +51,6 @@ dependencies = [
 dev = [
     "pre-commit",
     "responses",
-    "aioresponses",
     "pytest",
     "pytest-asyncio",
     "ruff",
@@ -94,6 +93,7 @@ asset-type-replacer = "docs.tools.asset_type_replacer:AssetTypeReplacer"
 [tool.pytest.ini_options]
 markers = [
     "server: connects to an AIoD server",
+    "async_api: tests the asynchronous API with mocked responses",
 ]
 addopts = "-m 'not server'"
 

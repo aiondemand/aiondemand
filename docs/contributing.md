@@ -79,6 +79,13 @@ python -m pytest tests
 ```
 All tests should pass.
 
+The tests are split into groups, which you can run separately:
+```console
+python -m pytest tests -m "not server and not async_api"  # synchronous tests
+python -m pytest tests -m async_api                       # asynchronous API tests (mocked)
+python -m pytest tests -m server                          # tests that need a live AIoD server
+```
+
 ### Making Changes
 
 While working on a feature, you can work from the "main"-branch, provided you are working on a fork.

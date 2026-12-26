@@ -96,6 +96,7 @@ are welcome!
 
 - `scikit-learn`
 - `catboost`
+- `category-encoders`
 - `feature-engine`
 - `lightgbm`
 - `imbalanced-learn`

@@ -8,6 +8,47 @@ import responses
 from aiod import config
 import aiod.authentication.authentication as authentication
 
+asset_names = [
+    "case_studies",
+    "computational_assets",
+    "contacts",
+    "datasets",
+    "educational_resources",
+    "events",
+    "experiments",
+    "ml_models",
+    "news",
+    "organisations",
+    "persons",
+    "platforms",
+    "projects",
+    "publications",
+    "services",
+    "teams",
+]
+
+assets_with_search = [
+    "datasets",
+    "events",
+    "experiments",
+    "ml_models",
+    "news",
+    "organisations",
+    "projects",
+    "publications",
+    "services",
+]
+
+
+@pytest.fixture(params=asset_names)
+def asset_name(request):
+    return request.param
+
+
+@pytest.fixture(params=assets_with_search)
+def asset_with_search(request):
+    return request.param
+
 
 @pytest.fixture(autouse=True)
 def setup_test_configuration(request):

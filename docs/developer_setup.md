@@ -13,7 +13,7 @@ Both repositories work together as a single system and should be tested together
 
 ## Prerequisites
 
-- Python 3.10 or higher (check with command: `python -V`)
+- Python version between 3.11 and 3.15 (check with command: `python -V`)
 - pip package manager (check with command: `pip list`)
 - Docker setup (check with command: `docker ps`)
 
