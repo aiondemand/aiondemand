@@ -102,6 +102,7 @@ are welcome!
 - `imbalanced-learn`
 - `mlxtend`
 - `scikit-lego`
+- `scikit-multilearn`
 - `xgboost`
 
 ##### Probabilistic supervised learning and survival modelling
