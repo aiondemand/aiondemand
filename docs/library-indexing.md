@@ -14,6 +14,7 @@ AIoD has already indexed popular libraries (see [issue #57](https://github.com/a
 - [feature-engine](https://github.com/aiondemand/aiondemand/issues/193)
 - [scikit-lego](https://github.com/aiondemand/aiondemand/issues/91)
 - [imbalanced-learn](https://github.com/aiondemand/aiondemand/issues/114)
+- [scikit-multilearn](https://github.com/aiondemand/aiondemand/issues/57)
 
 To get a new library indexed:
 
