@@ -13,7 +13,7 @@ Both repositories work together as a single system and should be tested together
 
 ## Prerequisites
 
-- Python 3.10 or higher (check with command: `python -V`)
+- Python version between 3.11 and 3.15 (check with command: `python -V`)
 - pip package manager (check with command: `pip list`)
 - Docker setup (check with command: `docker ps`)
 
@@ -146,7 +146,7 @@ Go to `http://localhost:9200` and login with:
 ### Using the SDK with a Local Backend
 
 
-By default, the SDK (`aiod`) connects to the remote production backend at `https://api.aiod.eu/`. To use your locally running backend (for development or testing), update the API server URL in your code as follows:
+By default, the SDK (`aiod`) connects to the remote production backend at `https://api.aiodp.eu/`. To use your locally running backend (for development or testing), update the API server URL in your code as follows:
 
 ### 1. Configure SDK to Use Local Backend
 

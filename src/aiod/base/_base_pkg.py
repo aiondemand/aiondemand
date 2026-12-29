@@ -33,11 +33,27 @@ class _BasePkg(BaseObject):
             # in the error message, so this is a hack
             # todo: fix this in scikit-base
             msg = str(e)
-            if len(msg) > 11:
-                msg = msg[11:]
+            cls_name = type(self).__name__
+            obj_name = self._get_obj_name()
+            if obj_name is not None and msg.startswith(cls_name):
+                msg = obj_name + msg[len(cls_name) :]
             raise ModuleNotFoundError(msg) from e
 
         return self._materialize()
+
+    def _get_obj_name(self):
+        """Return the name to use for the object in messages, or None.
+
+        This is the object's ``id`` if set, otherwise the ``pkg_id`` tag,
+        unless the package contains multiple objects.
+        """
+        obj_id = getattr(self, "id", None)
+        if obj_id is not None:
+            return obj_id
+        pkg_id = self.get_tag("pkg_id")
+        if pkg_id is not None and pkg_id != "__multiple":
+            return pkg_id
+        return None
 
     def _materialize(self):
         raise RuntimeError("abstract method")
