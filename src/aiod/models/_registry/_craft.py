@@ -335,6 +335,9 @@ def _validate_ast(tree, register):
 def deps(spec, include_test_deps=False):
     """Get PEP 440 dependency requirements for a craft spec.
 
+    Requirements are read from registry metadata without materializing models,
+    so the corresponding optional packages do not need to be installed.
+
     Parameters
     ----------
     spec : str
@@ -349,10 +352,11 @@ def deps(spec, include_test_deps=False):
         PEP 440 compatible requirement strings.
     """
     dep_strs = []
+    registry = _id_lookup()
 
     for x in _extract_class_names(spec):
         try:
-            cls = _get_class(x)
+            cls = registry[x]
         except Exception as e:
             raise RuntimeError(
                 f"class {x} is required to build spec, but get('{x}') failed"
