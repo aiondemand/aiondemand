@@ -1,6 +1,10 @@
 # Changelog
 
 <!--next-version-placeholder-->
+## unreleased
+
+- raise `ServerError` with a readable message when count endpoints fail
+
 ## v0.4.1 (2026-12-25)
 
 - compabitiliby with newer `aiohttp` versions
