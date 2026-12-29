@@ -60,3 +60,4 @@ class ServerError(RuntimeError):
         self.detail = response.json().get("detail")
         self.reference = response.json().get("reference")
         self._response = response
+        super().__init__(f"[{self.status_code}] {self.detail}")
