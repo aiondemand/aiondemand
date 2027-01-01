@@ -15,6 +15,12 @@ AIoD has already indexed popular libraries (see [issue #57](https://github.com/a
 - [scikit-lego](https://github.com/aiondemand/aiondemand/issues/91)
 - [imbalanced-learn](https://github.com/aiondemand/aiondemand/issues/114)
 
+### Names used by more than one library
+
+`aiod.get` looks objects up by their name alone. If scikit-learn and another
+library use the same name, the name resolves to the scikit-learn object.
+New collisions must be declared in `src/aiod/models/tests/test_cls_lookup.py`.
+
 To get a new library indexed:
 
 1. **Open an issue** requesting indexing for your library
