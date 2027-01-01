@@ -41,6 +41,14 @@ def _id_lookup(obj_type=None):
 def _id_lookup_cached(obj_type=None):
     all_objs = _all_objects(obj_type=obj_type)
 
+    # Libraries can use the same object name, and the package processed last wins.
+    # scikit-learn defines the API that the others follow, so process it last
+    # (sorting is stable, the order among the other packages is unchanged).
+    all_objs = sorted(
+        all_objs,
+        key=lambda obj: obj.get_class_tag("pkg_pypi_name") == "scikit-learn",
+    )
+
     lookup_dict = {}
     for obj in all_objs:
         obj_index = obj.get_class_tag("pkg_id")
