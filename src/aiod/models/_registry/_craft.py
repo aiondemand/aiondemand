@@ -17,20 +17,20 @@ will have the same effect as new_est = spec.clone()
 """
 
 import ast
-import re
 
 from aiod.models._registry._cls_lookup import _get_class, _id_lookup
 
 
 def _extract_class_names(spec):
-    """Get all maximal alphanumeric substrings that start with a capital."""
-    pattern = r"\b([A-Z][A-Za-z0-9_]*)\b"
-    cls_name_list = re.findall(pattern, spec)
-
-    EXCLUDE_LIST = ["True", "False", "None"]
-    cls_name_list = [x for x in cls_name_list if x not in EXCLUDE_LIST]
-
-    return cls_name_list
+    """Find capitalized name references in an expression or statement block."""
+    tree = ast.parse(spec.lstrip(" \t"))
+    return [
+        node.id
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Name)
+        and isinstance(node.ctx, ast.Load)
+        and node.id[0].isupper()
+    ]
 
 
 def craft(spec, safe=False, namespace_plugin=None):
@@ -168,8 +168,7 @@ def _craft_safe(spec, namespace_plugin):
             f"but got a block of code: {spec}"
         )
 
-    # Names are taken from the AST and not by _extract_class_names, which mistakes
-    # capitalized strings and arguments for classes, e.g., C in "SVC(C=1.0)".
+    # Safe mode considers all registry names, including lowercase ones.
     # Unknown names are left out of the register, so that validation rejects them.
     names = {node.id for node in ast.walk(tree) if isinstance(node, ast.Name)}
     register = _build_register(names & _id_lookup().keys(), namespace_plugin)
