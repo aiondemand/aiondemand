@@ -111,10 +111,11 @@ def test_craft_safe_does_not_run_rejected_spec(tmp_path, monkeypatch):
     assert path.exists()
 
 
-def test_craft_safe_capitals_are_not_mistaken_for_classes():
+@pytest.mark.parametrize("safe", [True, False])
+def test_craft_capitals_are_not_mistaken_for_classes(safe):
     """Check that capitalized arguments and strings are not looked up as classes."""
     spec = "Pipeline([('Scale', StandardScaler()), ('Model', SVC(C=2.0))])"
-    pipe = craft(spec, safe=True)
+    pipe = craft(spec, safe=safe)
 
     assert list(pipe.named_steps) == ["Scale", "Model"]
     assert pipe.named_steps["Model"].C == 2.0
@@ -142,6 +143,15 @@ def test_imports_simple():
     """Check that imports produces correct import for simple estimator."""
     expected = "from sklearn.ensemble import RandomForestClassifier"
     assert imports(simple_spec) == expected
+
+
+def test_imports_ignores_labels_keywords_and_comments():
+    """Only estimator references should produce imports."""
+    spec = "Pipeline([('Model', SVC(C=2.0))])  # Classifier"
+    assert (
+        imports(spec)
+        == "from sklearn.pipeline import Pipeline\nfrom sklearn.svm import SVC"
+    )
 
 
 def test_imports_pipeline():
